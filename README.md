@@ -1,97 +1,144 @@
-# Banking Portal Rest API Using Spring Boot & Spring Security
+# 🏦 Bank API
 
-## Fork and Star ⭐ Github Repo For New Feature Update
+A RESTful Banking API built using **Spring Boot** that provides secure and efficient banking operations such as account management, deposits, withdrawals, fund transfers, and transaction history.
 
+## 🚀 Features
 
-## Banking Portal UI
+* 👤 Create and manage bank accounts
+* 💰 Deposit money into an account
+* 💸 Withdraw money from an account
+* 🔄 Transfer funds between accounts
+* 📜 View transaction history
+* 🔍 Fetch account details
+* ❌ Delete accounts
+* ✅ Input validation and exception handling
+* 🗄️ Database integration using Spring Data JPA
 
+## 🛠️ Tech Stack
 
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/237694d9-6e8d-48e8-a7a2-982b9f8ca671)
+* Java 17+
+* Spring Boot
+* Spring Data JPA
+* Hibernate
+* MySQL
+* Maven
+* REST APIs
+* Lombok
 
-***
+## 📂 Project Structure
 
-The Banking Portal API provides a set of endpoints for managing user accounts, fund transfers, and transactions. This project aims to facilitate secure and efficient banking operations for users.
+```
+src
+├── main
+│   ├── java
+│   │   ├── controller
+│   │   ├── service
+│   │   ├── repository
+│   │   ├── entity
+│   │   ├── dto
+│   │   ├── exception
+│   │   └── BankApiApplication.java
+│   └── resources
+│       ├── application.properties
+│       └── data.sql
+```
 
-## Features
+## ⚙️ Getting Started
 
-- User Registration: Users can register by providing their details, such as name, email, address, and phone number.
-- PIN Management: Users can create and update their PINs for added security.
-- Cash Deposit and Withdrawal: Users can deposit and withdraw cash from their accounts.
-- Fund Transfer: Users can transfer funds to other accounts within the system.
-- Transaction History: Users can view their transaction history.
+### Prerequisites
 
-## Technologies Used
+* Java 17 or later
+* Maven
+* MySQL
 
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/31896d20-16d9-4fe1-a534-0490841de4b9)
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/c09bc4ac-c0ca-4f7c-9c6e-8eb9818eb35b)
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/78c75fff-e8a8-49c6-9897-34b08b2c9308)
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/3647613e-1d6e-4bc4-98b6-2da5648659f9)
-![image](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/8a5c0b00-776b-444e-bc24-36fc6bfe4c41)
-![image](https://github.com/abhi9720/BankingPortal-API/assets/68281476/b56a7167-6a3a-49a0-8b8a-8a4e3e71a383)
-![image](https://github.com/abhi9720/BankingPortal-API/assets/68281476/b5c86e65-cbe8-400a-afeb-895846601da7)
+### Clone the Repository
 
-## TODO
+```bash
+git clone https://github.com/your-username/bank-api.git
+cd bank-api
+```
 
-- UI Fix for Dashboard Charts
-- Pagination in table
-- Save JWT Token in db and remove on logout
-- Email trigger on account login
-- Send Bank Statement on Email
+### Configure Database
 
-## Installation and Setup
+Update the `application.properties` file:
 
-1. Clone the repository: `git clone https://github.com/yourusername/banking-portal-api.git`
-2. Navigate to the project folder: `cd banking-portal-api`
-3. Configure MySQL: Set up a MySQL database, create a copy of `application.properties.sample`, rename it `application.properties`, and update the properties as needed.
-4. Build and run the project: `mvn spring-boot:run`
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bankdb
+spring.datasource.username=root
+spring.datasource.password=your_password
 
-## Screenshots
+spring.jpa.hibernate.ddl-auto=update
+```
 
-![project](https://github.com/ajaykuraparthi/BankingPortal-API/assets/68281476/45bca1e0-0af2-4d63-a8d0-efd7b67df6bf)
+### Run the Application
 
-## Error Handling
+```bash
+mvn spring-boot:run
+```
 
-The API implements global exception handling for common error scenarios, such as account not found, unauthorized access, and insufficient balance.
+The API will be available at:
 
-## How to Contribute
+```
+http://localhost:8080
+```
 
-We welcome and encourage developers to contribute to the project and help us make it even better. If you are interested in contributing, follow these steps:
+## 📌 API Endpoints
 
-👉🏻**Fork the Repository**: Click on the "Fork" button on the top right corner of the GitHub repository page. This will create a copy of the repository in your GitHub account.
+| Method | Endpoint                  | Description          |
+| ------ | ------------------------- | -------------------- |
+| POST   | `/accounts`               | Create a new account |
+| GET    | `/accounts/{id}`          | Get account details  |
+| GET    | `/accounts`               | Get all accounts     |
+| PUT    | `/accounts/{id}/deposit`  | Deposit money        |
+| PUT    | `/accounts/{id}/withdraw` | Withdraw money       |
+| POST   | `/accounts/transfer`      | Transfer funds       |
+| DELETE | `/accounts/{id}`          | Delete an account    |
 
-👉🏻**Clone the Forked Repository**: Open your terminal or command prompt and use the following command to clone the repository to your local machine:
+## 📷 Sample Request
 
-   ```sh
-   git clone https://github.com/your-username/BankingPortal-API.git
-   ```
+### Create Account
 
-   Replace `your-username` with your GitHub username.
+```http
+POST /accounts
+```
 
-👉🏻**Create a New Branch**: Move into the project directory using `cd BankingPortal-API` and create a new branch for your changes:
+```json
+{
+  "accountHolderName": "John Doe",
+  "accountType": "Savings",
+  "balance": 1000
+}
+```
 
-   ```sh
-   git checkout -b feature/your-new-feature
-   ```
+### Response
 
-   Replace `your-new-feature` with a descriptive name for your contribution.
+```json
+{
+  "id": 1,
+  "accountHolderName": "John Doe",
+  "accountType": "Savings",
+  "balance": 1000
+}
+```
 
-👉🏻**Make Changes**: Now, make the desired changes to the codebase using your favorite code editor.
+## 📖 Future Improvements
 
-👉🏻**Commit Changes**: After making the changes, save your work and commit the changes with a meaningful commit message:
+* JWT Authentication
+* Role-Based Authorization
+* Email Notifications
+* Transaction Statements
+* Swagger/OpenAPI Documentation
+* Docker Support
+* Unit & Integration Testing
 
-   ```sh
-   git add .
-   git commit -m "Add your commit message here"
-   ```
+## 🤝 Contributing
 
-👉🏻**Push Changes**: Push your changes to your forked repository:
+Contributions are welcome! Feel free to fork the repository, create a new branch, and submit a pull request.
 
-   ```sh
-   git push origin feature/your-new-feature
-   ```
+## 📄 License
 
-👉🏻**Create a Pull Request**: Go to your forked repository on GitHub, and you'll see a "Compare & Pull Request" button. Click on it to create a new pull request.
+This project is licensed under the MIT License.
 
-👉🏻**Wait for Review**: Your pull request will be reviewed by the project maintainers. Make any necessary changes based on their feedback.
+---
 
-**👏🏻👏🏻 Congratulations! 🎉🎊** Your contribution has been accepted and merged into the main repository. You are now a contributor to the project.
+⭐ If you found this project helpful, consider giving it a star on GitHub!
